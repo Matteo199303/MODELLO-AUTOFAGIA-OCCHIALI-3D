@@ -128,7 +128,7 @@ fig_5d.update_layout(
         yaxis=dict(title='Autofagia (Y)'),
         zaxis=dict(title='Fattore K (Z)', range=[0, 1.1])
     ),
-    height=450, # Altezza contenuta adatta ai display mobile
+    height=380, # Altezza contenuta adatta ai display mobile
     margin=dict(l=0, r=0, b=0, t=10)
 )
 
