@@ -174,3 +174,13 @@ fig_occhiali.update_layout(
     showlegend=False
 )
 st.plotly_chart(fig_occhiali, use_container_width=True)
+
+st.markdown(
+    '<div style="text-align: center; padding: 1.5rem 0 0.5rem; '
+    'color: #9ca3af; font-size: 0.9rem;">'
+    "Dalle piccole innovazioni create inizialmente nelle nostre case, "
+    "alle tecnologie innovative sviluppate poi in laboratori all'avanguardia, "
+    "ogni giorno restiamo fedeli alla nostra vocazione."
+    "</div>",
+    unsafe_allow_html=True
+)
