@@ -62,40 +62,25 @@ sudore = st.sidebar.slider(
     min_value=0.0, max_value=1.0, value=0.7, step=0.05
 )
 
-interstiziale = st.sidebar.slider(
-    "2. Liquido Interstiziale (Glucosio sistemico)",
-    min_value=0.0, max_value=1.0, value=0.4, step=0.05
-)
-
 ottica = st.sidebar.slider(
-    "3. Tecnologie Ottiche (Spettroscopia)",
+    "2. Tecnologie Ottiche (Spettroscopia)",
     min_value=0.0, max_value=1.0, value=0.8, step=0.05
 )
 
 hrv = st.sidebar.slider(
-    "4. Monitoraggio HRV (RMSSD)",
+    "3. Monitoraggio HRV (RMSSD)",
     min_value=0.0, max_value=1.0, value=0.75, step=0.05
 )
 
-microbiota = st.sidebar.slider(
-    "5. Analisi Microbiota (Variet)",
-    min_value=0.0, max_value=1.0, value=0.65, step=0.05
-)
-
-gki = st.sidebar.slider(
-    "6. Rapporto Glucosio-Chetoni (GKI)",
-    min_value=0.0, max_value=1.0, value=0.8, step=0.05
-)
-
 # --- Logica Matematica del Modello ---
-def calcola_parametri(s_sud, s_int, s_ott, s_hrv, s_mic, s_gki):
-    autofagia = 0.2 * s_sud + 0.15 * (1.0 - s_int) + 0.15 * s_ott + 0.15 * s_hrv + 0.15 * s_mic + 0.2 * s_gki
+def calcola_parametri(s_sud, s_ott, s_hrv):
+    autofagia = 0.4 * s_sud + 0.3 * s_ott + 0.3 * s_hrv
     autofagia = np.clip(autofagia, 0.1, 1.0)
     k_ottimale = 1.0 - 4.0 * (autofagia - 0.6)**2
     k_ottimale = np.clip(k_ottimale, 0.1, 1.0)
     return k_ottimale, autofagia
 
-k_res, auto_res = calcola_parametri(sudore, interstiziale, ottica, hrv, microbiota, gki)
+k_res, auto_res = calcola_parametri(sudore, ottica, hrv)
 
 # Su schermi mobili le colonne si impilano automaticamente in modo ordinato
 m1, m2, m3 = st.columns([1, 1, 1])
@@ -126,7 +111,7 @@ fig_5d.add_trace(go.Surface(
     name='Spazio dei Parametri'
 ))
 
-indice_corrente_combinato = (sudore + (1.0 - interstiziale) + ottica + hrv + microbiota) / 5.0
+indice_corrente_combinato = (sudore + ottica + hrv) / 3.0
 
 fig_5d.add_trace(go.Scatter3d(
     x=[indice_corrente_combinato],
