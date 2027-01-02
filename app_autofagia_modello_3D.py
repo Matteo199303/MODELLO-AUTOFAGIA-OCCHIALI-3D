@@ -170,7 +170,7 @@ fig_occhiali.add_trace(go.Scatter3d(
 ))
 
 fig_occhiali.update_layout(
-    title="Simulatore 3D - Occhiali Sportivi AUTOPHAGY VISION AI",
+    title="Simulatore 3D - Occhiali Sportivi FLOW out-of limited edition IU",
     scene=dict(
         xaxis=dict(range=[-4, 4], backgroundcolor="black", gridcolor="gray"),
         yaxis=dict(range=[-5, 2], backgroundcolor="black", gridcolor="gray"),
