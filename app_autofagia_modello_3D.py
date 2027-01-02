@@ -4,7 +4,7 @@ import plotly.graph_objects as go
 
 # Impostazioni di pagina avanzate per Streamlit Cloud
 st.set_page_config(
-    page_title="AUTOPHAGY VISION AI - Autofagia & K-Performance HUD 3D",
+    page_title="Stile/Colore montatura modello FLOW out-of <limited edition> IU",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -29,19 +29,19 @@ st.markdown("""
     </style>
 """, unsafe_allow_html=True)
 
-st.title("▒ AUTOPHAGY VISION AI")
+st.title("Stile/Colore montatura modello FLOW out-of <limited edition> IU>")
 
 # Pannello informativo con la descrizione ufficiale fornita dall'utente
 with st.expander("ℹ– Informazioni Scientifiche e Cliniche", expanded=True):
     st.markdown("""
     ### AUTOPHAGY VISION AI
     **Smart Biometric Glasses | Metabolic Intelligence**
-
-    Occhiali biometrici intelligenti progettati per stimare e monitorare in tempo reale gli indicatori metabolici associati al flusso autofagico durante il movimento, attraverso sensori avanzati e algoritmi di intelligenza artificiale.
+      dispositivo per il rilevamento del potenziale intelligenza relativa
+      attraverso biosensori topici di rilevamento dello stato del flow.
 
     ### Scopo Clinico e Funzionale
-    * **Monitoraggio dell'Autofagia in Tempo Reale**: Utilizzando sensori non invasivi (sudore, spettroscopia ottica e HRV), il sistema stima l'attivazione dei processi di pulizia e rinnovamento cellulare (autofagia).
-    * **Calcolo del Fattore K di Performance**: Calcola dinamicamente l'indice di efficienza bioenergetica. Questo permette di prevenire sia lo stress cellulare disfunzionale dovuto a un'eccessiva deplezione energetica, sia la stagnazione metabolica derivante da una mancanza di stimoli biologici.
+    * **Monitoraggio dell'Autofagia in Tempo Reale**: Utilizzando sensori non invasivi (sudore, spettroscopia ottica) e l'integrazione di dati continui (glucosio interstiziale, HRV), il sistema stima l'attivazione dei processi di pulizia e rinnovamento cellulare (autofagia).
+    * **Calcolo del Fattore K di Flow**: Calcola dinamicamente l'indice di efficienza bioenergetica. Questo permette di prevenire sia lo stress cellulare disfunzionale dovuto a un'eccessiva deplezione energetica, sia la stagnazione metabolica derivante da una mancanza di stimoli biologici.
     * **Feedback Visivo Diretto (HUD)**: Attraverso un display a realtà aumentata integrato nella lente avvolgente, l'atleta riceve costantemente indicazioni immediate sul proprio stato metabolico senza distrazioni durante l'attività fisica, permettendo aggiustamenti istantanei del ritmo, dell'idratazione e dell'integrazione nutrizionale.
     """)
 
@@ -49,18 +49,26 @@ with st.expander("ℹ– Informazioni Scientifiche e Cliniche", expanded=True):
 st.sidebar.header("⚙️ Configurazione Biosensori")
 
 sudore = st.sidebar.slider("1. Biosensori Sudore (Glucosio/Chetoni)", 0.0, 1.0, 0.7, 0.05)
-ottica = st.sidebar.slider("2. Tecnologie Ottiche (Spettroscopia)", 0.0, 1.0, 0.8, 0.05)
-hrv = st.sidebar.slider("3. Monitoraggio HRV (RMSSD)", 0.0, 1.0, 0.75, 0.05)
+interstiziale = st.sidebar.slider("2. Liquido Interstiziale (Glucosio sistemico)", 0.0, 1.0, 0.4, 0.05)
+ottica = st.sidebar.slider("3. Tecnologie Ottiche (Spettroscopia)", 0.0, 1.0, 0.8, 0.05)
+hrv = st.sidebar.slider("4. Monitoraggio HRV (RMSSD)", 0.0, 1.0, 0.75, 0.05)
+microbiota = st.sidebar.slider("5. Analisi Microbiota (Varietà)", 0.0, 1.0, 0.65, 0.05)
+gki = st.sidebar.slider("6. Rapporto Glucosio-Chetoni (GKI)", 0.0, 1.0, 0.8, 0.05)
 
 # --- Logica Matematica del Modello ---
-def calcola_parametri(s_sud, s_ott, s_hrv):
-    autofagia = 0.4 * s_sud + 0.3 * s_ott + 0.3 * s_hrv
+def calcola_parametri(s_sud, s_int, s_ott, s_hrv, s_mic, s_gki):
+    autofagia = (0.2 * s_sud +
+                 0.15 * (1.0 - s_int) +
+                 0.15 * s_ott +
+                 0.15 * s_hrv +
+                 0.15 * s_mic +
+                 0.2 * s_gki)
     autofagia = np.clip(autofagia, 0.1, 1.0)
     k_ottimale = 1.0 - 4.0 * (autofagia - 0.6)**2
     k_ottimale = np.clip(k_ottimale, 0.1, 1.0)
     return k_ottimale, autofagia
 
-k_res, auto_res = calcola_parametri(sudore, ottica, hrv)
+k_res, auto_res = calcola_parametri(sudore, interstiziale, ottica, hrv, microbiota, gki)
 
 # Visualizzazione dei KPI in alto
 m1, m2 = st.columns(2)
@@ -86,7 +94,7 @@ fig_5d.add_trace(go.Surface(
     name='Spazio dei Parametri'
 ))
 
-indice_corrente_combinato = (sudore + ottica + hrv) / 3.0
+indice_corrente_combinato = (sudore + (1.0 - interstiziale) + ottica + hrv + microbiota) / 5.0
 fig_5d.add_trace(go.Scatter3d(
     x=[indice_corrente_combinato],
     y=[auto_res],
@@ -174,13 +182,3 @@ fig_occhiali.update_layout(
     showlegend=False
 )
 st.plotly_chart(fig_occhiali, use_container_width=True)
-
-st.markdown(
-    '<div style="text-align: center; padding: 1.5rem 0 0.5rem; '
-    'color: #9ca3af; font-size: 0.9rem;">'
-    "Dalle piccole innovazioni create inizialmente nelle nostre case, "
-    "alle tecnologie innovative sviluppate poi in laboratori all'avanguardia, "
-    "ogni giorno restiamo fedeli alla nostra vocazione."
-    "</div>",
-    unsafe_allow_html=True
-)
