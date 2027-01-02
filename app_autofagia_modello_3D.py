@@ -34,7 +34,7 @@ st.title("Occhiali modello FLOW out-of limited edition IU")
 # Pannello informativo con la descrizione ufficiale fornita dall'utente
 with st.expander("ℹ– Informazioni Scientifiche e Cliniche", expanded=True):
     st.markdown("""
-    ### AUTOPHAGY VISION AI
+    ### Occhiali modello FLOW out-of limited edition IU
     **Smart Biometric Glasses | Metabolic Intelligence**
       dispositivo per il rilevamento del potenziale intelligenza relativa
       attraverso biosensori topici di rilevamento dello stato del flow.
@@ -105,7 +105,7 @@ fig_5d.add_trace(go.Scatter3d(
 ))
 
 fig_5d.update_layout(
-    title='Mappa del Modello AUTOPHAGY VISION AI',
+    title='Occhiali modello FLOW out-of limited edition IU',
     scene=dict(
         xaxis=dict(title='Parametri Combinati (X)'),
         yaxis=dict(title='Autofagia (Y)'),
