@@ -4,7 +4,7 @@ import plotly.graph_objects as go
 
 # Impostazioni di pagina avanzate per Streamlit Cloud
 st.set_page_config(
-    page_title="Stile/Colore montatura modello FLOW out-of <limited edition> IU",
+    page_title="Occhiali modello FLOW out-of limited edition IU",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -29,7 +29,7 @@ st.markdown("""
     </style>
 """, unsafe_allow_html=True)
 
-st.title("Stile/Colore montatura modello FLOW out-of <limited edition> IU>")
+st.title("Occhiali modello FLOW out-of limited edition IU")
 
 # Pannello informativo con la descrizione ufficiale fornita dall'utente
 with st.expander("ℹ– Informazioni Scientifiche e Cliniche", expanded=True):
